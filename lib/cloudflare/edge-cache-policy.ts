@@ -112,6 +112,7 @@ export function canUseEdgeCacheForRequest(request: Request, parsedUrl?: URL): bo
 
 export function canUseRscEdgeCacheForRequest(request: Request, parsedUrl?: URL): boolean {
   if (request.method !== "GET") return false;
+  if (request.headers.get("x-vinext-rsc-render-mode") === "prefetch-loading-shell") return false;
   const url = parsedUrl ?? new URL(request.url);
   if (isPrivatePath(url.pathname)) return false;
   if (isSubdomainRootRequest(url)) return false;

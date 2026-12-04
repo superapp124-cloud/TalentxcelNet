@@ -22,6 +22,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/navigation/site-header'
+import { HeroWatWidget } from '@/components/ssb/hero-wat-widget'
 import type {
   AuthorizedQuestion,
   AssessmentBlueprint,
@@ -95,7 +96,7 @@ export default function HomePage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-between overflow-x-hidden">
       {/* 1. Compact Header */}
       <SiteHeader onOpenGrowthPlan={() => setIsGrowthPlanOpen(true)} />
 
@@ -316,7 +317,7 @@ export default function HomePage() {
                   </Link>
 
                   <Link
-                    href="/competitive/ssb"
+                    href="/competitive/ssb-oir"
                     className="text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 h-11 px-5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-2xs transition-colors"
                   >
                     <span>Explore OIR &amp; SSB Prep</span>
@@ -356,25 +357,9 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Column: Hero Visual from Mockup with WebP */}
+              {/* Right Column: Live Interactive 15s SSB WAT Drill */}
               <div className="lg:col-span-5 relative">
-                <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-md w-full bg-slate-50 aspect-[1210/420]">
-                  <picture>
-                    <source
-                      srcSet="/images/landing-hero-students.webp"
-                      type="image/webp"
-                    />
-                    <img
-                      src="/images/landing-hero-students.jpg"
-                      alt="Students learning and succeeding with TalentXcel Academy"
-                      width={1210}
-                      height={420}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </picture>
-                </div>
+                <HeroWatWidget />
               </div>
             </div>
 
