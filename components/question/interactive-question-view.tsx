@@ -43,6 +43,7 @@ interface InteractiveQuestionViewProps {
   prevQuestionId?: string
   nextQuestionId?: string
   chapterPracticeUrl: string
+  subjectCode?: string
   formulaSheetUrl?: string
 }
 
@@ -60,11 +61,17 @@ export function InteractiveQuestionView({
   nextQuestionId,
   chapterPracticeUrl,
   formulaSheetUrl,
+  subjectCode,
 }: InteractiveQuestionViewProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [showGate, setShowGate] = useState(false)
-  const [isUnlocked, setIsUnlocked] = useState(false)
+  // Solutions are 100% free — no paywall on NCERT / diagnostic explanations
+  const [isUnlocked] = useState(true)
+  const isStemSubject = !subjectCode || ['math', 'mathematics', 'physics', 'chemistry', 'science'].includes(subjectCode.toLowerCase())
+  const solutionHeading = isStemSubject
+    ? 'Verified Step-by-Step Solution'
+    : 'Key Explanation & Context'
   const [checkoutProductId, setCheckoutProductId] = useState<string | null>(null)
 
   // 60-Second Viral Speed Challenge Mode
@@ -355,11 +362,11 @@ export function InteractiveQuestionView({
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Verified Step-by-Step Mathematical Derivation
+                {solutionHeading}
               </h3>
             </div>
             <Badge className="bg-emerald-600 text-white text-xs font-bold">
-              ✓ Unlocked
+              ✓ Free Solution
             </Badge>
           </div>
           <div className="space-y-3 text-sm">
@@ -424,11 +431,11 @@ export function InteractiveQuestionView({
         </div>
       )}
 
-      {/* Sticky Bottom Bar on Mobile for Instant UPI Unlock & Sharing */}
+      {/* Sticky Bottom Bar on Mobile for Sharing & Free Account */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
         <div className="flex flex-col">
-          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Exam Pass</span>
-          <span className="text-xs font-black text-slate-900 dark:text-white">₹49 All Solutions</span>
+          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Free Practice</span>
+          <span className="text-xs font-black text-slate-900 dark:text-white">Save Streak & Progress</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -438,14 +445,14 @@ export function InteractiveQuestionView({
             </Button>
           </a>
 
-          <Button
-            size="sm"
-            onClick={() => setCheckoutProductId('prod_assess_preboard_49')}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-9 px-4 gap-1.5 shadow-md"
-          >
-            <Zap className="h-3.5 w-3.5" />
-            <span>Unlock ₹49</span>
-          </Button>
+          <Link href="/auth/register?referral=question_seo">
+            <Button
+              size="sm"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-9 px-4 gap-1.5 shadow-md"
+            >
+              <span>Save Progress</span>
+            </Button>
+          </Link>
         </div>
       </div>
 
@@ -454,7 +461,6 @@ export function InteractiveQuestionView({
         onClose={() => setCheckoutProductId(null)}
         productId={checkoutProductId}
         onSuccess={() => {
-          setIsUnlocked(true)
           setCheckoutProductId(null)
         }}
       />

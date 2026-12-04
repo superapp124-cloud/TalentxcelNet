@@ -200,25 +200,26 @@ export default function HomePage() {
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold backdrop-blur-xs">
                     <Zap className="w-3 h-3 text-amber-300 fill-amber-300" />
-                    <span>Daily 10-Minute Brain Workout</span>
+                    <span>Free SSB / NDA Psychological Simulator</span>
                   </div>
                   {/* Semantic Accessible H1 for Mobile */}
                   <h1 className="text-lg font-black tracking-tight leading-snug text-white">
-                    <span className="sr-only">TalentXcel Universal Learning &amp; Assessment — </span>
-                    {selectedClassGrade} Diagnostic &amp; Skill Gap Test
+                    <span className="sr-only">TalentXcel SSB &amp; NDA Psychological Simulator — </span>
+                    Free SSB OIR, WAT, SRT &amp; PPDT Timed Drills
                   </h1>
                   <p className="text-[11px] text-blue-50 leading-relaxed font-medium">
-                    5 verified syllabus questions • Instant scoring &amp; step-by-step derivations
+                    15-second WAT • 60-situation SRT • Instant OLQ &amp; OIR scoring (100% Free)
                   </p>
                 </div>
 
-                <Button
-                  onClick={() => handleLaunchFreeDiagnostic()}
-                  className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs h-10 rounded-xl shadow-[0_3px_0_0_#d97706] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Play className="w-3.5 h-3.5 fill-slate-950" />
-                  <span>Start Free Test (5 Qs)</span>
-                </Button>
+                <Link href="/competitive/ssb/psychological-battery" className="block w-full">
+                  <Button
+                    className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs h-10 rounded-xl shadow-[0_3px_0_0_#d97706] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-slate-950" />
+                    <span>Launch Free SSB Simulator</span>
+                  </Button>
+                </Link>
 
                 {/* Instant Subject Launchers */}
                 <div className="pt-2 border-t border-white/20">
@@ -284,41 +285,41 @@ export default function HomePage() {
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold tracking-wide">
                   <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                  <span>Universal Learning &amp; Assessment Platform</span>
+                  <span>SSB / NDA Psychological Simulator</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block" />
-                  <span>Classes 4–12</span>
+                  <span>100% Free Timed Drills</span>
                 </div>
 
                 <h1 className="text-3xl lg:text-4xl xl:text-[42px] font-black text-slate-900 tracking-tight leading-[1.15]">
-                  Universal Learning,
+                  Master SSB &amp; NDA
                   <br />
-                  Assessment &amp;{' '}
+                  OIR, WAT, SRT &amp;{' '}
                   <span className="text-[#245BFF]">
-                    Real Skills
+                    PPDT Drills
                   </span>
                   <br />
-                  for Every Learner.
+                  With Real Exam Timing.
                 </h1>
 
                 <p className="text-sm text-slate-600 max-w-xl leading-relaxed font-normal">
-                  Rigorous curriculum assessments, hands-on skill projects, and verified academic lessons for school students and competitive entrance aspirants.
+                  Practice 15-second Word Association (WAT), 60-situation Reaction Tests (SRT), OIR reasoning, and PPDT stories in a realistic timed simulator—no paywall or registration required.
                 </p>
 
                 {/* Primary & Secondary Action Buttons */}
                 <div className="flex items-center gap-3 pt-1">
-                  <Button
-                    onClick={() => handleLaunchFreeDiagnostic()}
+                  <Link
+                    href="/competitive/ssb/psychological-battery"
                     className="bg-[#245BFF] hover:bg-[#1D4ED8] text-white font-bold text-sm h-11 px-7 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
                   >
-                    <span>Start Free Practice</span>
+                    <span>Start Free SSB Simulator</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Button>
+                  </Link>
 
                   <Link
-                    href="/plans"
+                    href="/competitive/ssb"
                     className="text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 h-11 px-5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-2xs transition-colors"
                   >
-                    <span>View Pricing &amp; Plans</span>
+                    <span>Explore OIR &amp; SSB Prep</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
