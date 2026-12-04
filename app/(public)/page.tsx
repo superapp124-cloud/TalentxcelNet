@@ -146,7 +146,7 @@ export default function HomePage() {
               {/* Horizontal Grade Switcher (Snap-Scroll Pills) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] px-1 font-bold text-slate-700">
-                  <span className="uppercase tracking-wider text-[10px]">Select Class:</span>
+                  <span className=" text-[10px]">Select Class:</span>
                   <div className="flex items-center gap-1">
                     {['CBSE', 'CISCE', 'IB'].map((board) => (
                       <button
@@ -204,7 +204,7 @@ export default function HomePage() {
                     <span>Free SSB / NDA Psychological Simulator</span>
                   </div>
                   {/* Semantic Accessible H1 for Mobile */}
-                  <h1 className="text-lg font-black tracking-tight leading-snug text-white">
+                  <h1 className="text-lg font-semibold tracking-tight leading-snug text-white">
                     <span className="sr-only">TalentXcel SSB &amp; NDA Psychological Simulator — </span>
                     Free SSB OIR, WAT, SRT &amp; PPDT Timed Drills
                   </h1>
@@ -215,7 +215,7 @@ export default function HomePage() {
 
                 <Link href="/competitive/ssb/psychological-battery" className="block w-full">
                   <Button
-                    className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs h-10 rounded-xl shadow-[0_3px_0_0_#d97706] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs h-10 rounded-xl shadow-[0_3px_0_0_#d97706] active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-slate-950" />
                     <span>Launch Free SSB Simulator</span>
@@ -224,7 +224,7 @@ export default function HomePage() {
 
                 {/* Instant Subject Launchers */}
                 <div className="pt-2 border-t border-white/20">
-                  <div className="text-[10px] text-white font-bold mb-1.5 uppercase tracking-wider">
+                  <div className="text-[10px] text-white font-bold mb-1.5 ">
                     Or Tap a Subject to Practice:
                   </div>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -366,7 +366,7 @@ export default function HomePage() {
                     <FileText className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">15 OLQs</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-white leading-tight">15 OLQs</div>
                     <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Officer Qualities Mapped</div>
                   </div>
                 </div>
@@ -376,7 +376,7 @@ export default function HomePage() {
                     <GraduationCap className="w-4 h-4 text-purple-300" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">NDA • CDS • AFCAT</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-white leading-tight">NDA • CDS • AFCAT</div>
                     <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Stage 1 &amp; Stage 2 Prep</div>
                   </div>
                 </div>
@@ -386,7 +386,7 @@ export default function HomePage() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">Step Explanations</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-white leading-tight">Step Explanations</div>
                     <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Socratic Derivations</div>
                   </div>
                 </div>
@@ -396,7 +396,7 @@ export default function HomePage() {
                     <Clock className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">10-Min Drills</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-white leading-tight">10-Min Drills</div>
                     <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Cognitive Gap Audits</div>
                   </div>
                 </div>
@@ -444,7 +444,7 @@ export default function HomePage() {
                   <div className="pt-2 border-t border-slate-100 space-y-2">
                     <div className="flex items-center justify-between text-[11px] gap-2">
                       <div className="flex items-center gap-1.5 font-semibold text-slate-700">
-                        <label htmlFor="select-board-domain" className="text-[10px] uppercase font-bold tracking-wider">Board:</label>
+                        <label htmlFor="select-board-domain" className="text-[10px] font-medium">Board:</label>
                         <select
                           id="select-board-domain"
                           aria-label="Select Curriculum Board"
@@ -459,7 +459,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="flex items-center gap-1.5 font-semibold text-slate-700">
-                        <label htmlFor="select-grade-domain" className="text-[10px] uppercase font-bold tracking-wider">Grade:</label>
+                        <label htmlFor="select-grade-domain" className="text-[10px] font-medium">Grade:</label>
                         <select
                           id="select-grade-domain"
                           aria-label="Select Class Grade"
@@ -635,8 +635,8 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-4" id="exam-hubs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             <div>
-              <span className="text-[11px] sm:text-xs font-bold text-[#059669] uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-[11px] sm:text-xs font-bold text-[#059669]  flex items-center gap-1.5">
+                
                 2026 Board &amp; Entrance Exam Season
               </span>
               <h2 className="text-base sm:text-xl font-bold text-slate-900">
@@ -664,7 +664,7 @@ export default function HomePage() {
             <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3 flex flex-col justify-between hover:border-blue-300 transition-colors">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-blue-600 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-semibold text-blue-600  bg-blue-50 px-2 py-0.5 rounded-md">
                     Classes 11 &amp; 12
                   </span>
                   <span className="text-[10px] text-slate-600 font-semibold">CBSE &amp; ISC</span>
@@ -700,7 +700,7 @@ export default function HomePage() {
             <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3 flex flex-col justify-between hover:border-emerald-300 transition-colors">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-semibold text-emerald-600  bg-emerald-50 px-2 py-0.5 rounded-md">
                     Classes 9 &amp; 10
                   </span>
                   <span className="text-[10px] text-slate-600 font-semibold">100% NCERT</span>
@@ -736,7 +736,7 @@ export default function HomePage() {
             <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3 flex flex-col justify-between hover:border-amber-300 transition-colors">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-amber-600 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-semibold text-amber-600  bg-amber-50 px-2 py-0.5 rounded-md">
                     Armed Forces
                   </span>
                   <span className="text-[10px] text-slate-600 font-semibold">SSB • NDA • CDS</span>
@@ -772,7 +772,7 @@ export default function HomePage() {
             <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3 flex flex-col justify-between hover:border-purple-300 transition-colors">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-purple-600 uppercase tracking-wider bg-purple-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-semibold text-purple-600  bg-purple-50 px-2 py-0.5 rounded-md">
                     Quick Revision
                   </span>
                   <span className="text-[10px] text-slate-600 font-semibold">1-Page Cheats</span>
@@ -812,7 +812,7 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4" id="pricing">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             <div>
-              <span className="text-[11px] sm:text-xs font-bold text-[#245BFF] uppercase tracking-wider">
+              <span className="text-[11px] sm:text-xs font-bold text-[#245BFF] ">
                 Transparent Pricing
               </span>
               <h2 className="text-base sm:text-xl font-bold text-slate-900">
@@ -838,7 +838,7 @@ export default function HomePage() {
                       <FileText className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-black text-[#245BFF] uppercase tracking-wider block">
+                      <span className="text-[10px] font-semibold text-[#245BFF]  block">
                         Domain 1
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-none mt-0.5">
@@ -848,7 +848,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-base sm:text-xl font-black text-slate-900">
+                    <div className="text-base sm:text-xl font-semibold text-slate-900">
                       ₹20 <span className="text-xs text-slate-600 font-normal">to ₹999</span>
                     </div>
                   </div>
@@ -885,10 +885,10 @@ export default function HomePage() {
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4 text-purple-600" />
+                      
                     </div>
                     <div>
-                      <span className="text-[10px] font-black text-purple-600 uppercase tracking-wider block">
+                      <span className="text-[10px] font-semibold text-purple-600  block">
                         Domain 2
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-none mt-0.5">
@@ -898,7 +898,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-base sm:text-xl font-black text-slate-900">
+                    <div className="text-base sm:text-xl font-semibold text-slate-900">
                       ₹999 <span className="text-xs text-slate-600 font-normal">to ₹4,999 / mo</span>
                     </div>
                   </div>
@@ -938,7 +938,7 @@ export default function HomePage() {
                       <GraduationCap className="w-4 h-4 text-emerald-600" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-black text-emerald-600 uppercase tracking-wider block">
+                      <span className="text-[10px] font-semibold text-emerald-600  block">
                         Domain 3
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-none mt-0.5">
@@ -948,7 +948,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-base sm:text-xl font-black text-slate-900">
+                    <div className="text-base sm:text-xl font-semibold text-slate-900">
                       ₹1,999 <span className="text-xs text-slate-600 font-normal">to ₹5,199 / mo</span>
                     </div>
                   </div>
@@ -988,7 +988,7 @@ export default function HomePage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-7 shadow-xs space-y-4 sm:space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#245BFF] uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#245BFF] ">
                   <Activity className="w-3.5 h-3.5" />
                   <span>The 4-Step Learning Cycle</span>
                 </div>
@@ -1047,7 +1047,7 @@ export default function HomePage() {
                   <div className="space-y-1 sm:space-y-1.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm sm:text-base font-black text-slate-900">{step.step}</span>
+                        <span className="text-sm sm:text-base font-semibold text-slate-900">{step.step}</span>
                         <h3 className="text-xs font-bold text-slate-800">{step.domain}</h3>
                       </div>
                       <span className={`text-[9.5px] sm:text-[10px] px-2 py-0.5 rounded-md font-bold border ${step.color}`}>
@@ -1126,10 +1126,10 @@ export default function HomePage() {
           {/* 5. FINAL HIGH-CONVERTING CONVERSION CTA BANNER */}
           {/* ======================================================================= */}
           <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-5 sm:p-8 shadow-sm border border-blue-800 text-center space-y-3 sm:space-y-4">
-            <span className="inline-block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-blue-200 bg-blue-800/80 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-blue-700">
+            <span className="inline-block text-[10px] sm:text-[11px]  font-bold text-blue-200 bg-blue-800/80 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-blue-700">
               Zero Friction Trial
             </span>
-            <h3 className="text-lg sm:text-2xl font-black text-white">
+            <h3 className="text-lg sm:text-2xl font-semibold text-white">
               Ready to Measure and Elevate Your Child&apos;s Mastery?
             </h3>
             <p className="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto leading-relaxed">
@@ -1138,7 +1138,7 @@ export default function HomePage() {
             <div className="pt-1.5 sm:pt-2 flex flex-col sm:flex-row justify-center items-center gap-2.5 sm:gap-3">
               <Button
                 onClick={() => handleLaunchFreeDiagnostic()}
-                className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 font-black text-xs sm:text-sm h-10 sm:h-11 px-6 sm:px-8 rounded-xl shadow-md transition-all active:scale-98 cursor-pointer"
+                className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 font-semibold text-xs sm:text-sm h-10 sm:h-11 px-6 sm:px-8 rounded-xl shadow-md transition-all active:scale-98 cursor-pointer"
               >
                 <span>Start Free Practice Now</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-1.5" />
