@@ -331,7 +331,7 @@ export default function HomePage() {
                     <span className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     </span>
-                    <span className="font-semibold text-slate-800">5 Free Questions Per Subject</span>
+                    <span className="font-semibold text-slate-800">WAT, SRT, PPDT &amp; OIR</span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
@@ -345,14 +345,14 @@ export default function HomePage() {
                     <span className="w-4 h-4 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
                       <Zap className="w-3 h-3 text-amber-600" />
                     </span>
-                    <span className="font-semibold text-slate-800">Instant Scoring &amp; Solutions</span>
+                    <span className="font-semibold text-slate-800">Real Exam Flash Timing</span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
                       <BarChart3 className="w-3 h-3 text-blue-600" />
                     </span>
-                    <span className="font-semibold text-slate-800">Server-graded Analytics</span>
+                    <span className="font-semibold text-slate-800">OLQ &amp; Officer Model Answers</span>
                   </div>
                 </div>
               </div>
@@ -371,8 +371,8 @@ export default function HomePage() {
                     <FileText className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">3,000,000+</div>
-                    <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Question Bank</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">15 OLQs</div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Officer Qualities Mapped</div>
                   </div>
                 </div>
 
@@ -381,8 +381,8 @@ export default function HomePage() {
                     <GraduationCap className="w-4 h-4 text-purple-300" />
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">Classes 4–12</div>
-                    <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">CBSE • ICSE • Entrances</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-white leading-tight">NDA • CDS • AFCAT</div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-200 font-medium leading-tight">Stage 1 &amp; Stage 2 Prep</div>
                   </div>
                 </div>
 
