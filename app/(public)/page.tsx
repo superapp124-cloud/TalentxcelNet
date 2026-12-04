@@ -284,26 +284,21 @@ export default function HomePage() {
             <div className="hidden lg:grid grid-cols-12 gap-8 items-center">
               {/* Left Column: Focused Headline & Actions */}
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold tracking-wide">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                  <span>SSB / NDA Psychological Simulator</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block" />
-                  <span>100% Free Timed Drills</span>
+                <div className="text-xs font-medium text-[#245BFF]">
+                  SSB &amp; NDA Psychological Simulator · 100% Free
                 </div>
 
-                <h1 className="text-3xl lg:text-4xl xl:text-[42px] font-black text-slate-900 tracking-tight leading-[1.15]">
-                  Master SSB &amp; NDA
+                <h1 className="text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight leading-[1.15]">
+                  Timed SSB &amp; NDA
                   <br />
                   OIR, WAT, SRT &amp;{' '}
                   <span className="text-[#245BFF]">
-                    PPDT Drills
+                    PPDT drills
                   </span>
-                  <br />
-                  With Real Exam Timing.
                 </h1>
 
                 <p className="text-sm text-slate-600 max-w-xl leading-relaxed font-normal">
-                  Practice 15-second Word Association (WAT), 60-situation Reaction Tests (SRT), OIR reasoning, and PPDT stories in a realistic timed simulator—no paywall or registration required.
+                  Practice 15-second Word Association (WAT), 60-situation Reaction Tests (SRT), OIR reasoning, and PPDT stories with real exam timing and no paywall.
                 </p>
 
                 {/* Primary & Secondary Action Buttons */}

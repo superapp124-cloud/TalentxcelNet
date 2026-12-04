@@ -60,34 +60,29 @@ export function HeroWatWidget() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-lg p-5 space-y-4">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-[#245BFF]">
-            <Zap className="h-4 w-4" />
-          </span>
-          <div>
-            <div className="text-xs font-extrabold text-slate-900">Live 15s SSB WAT Drill</div>
-            <div className="text-[11px] text-slate-500">Try 1 word right now — no login needed</div>
-          </div>
+        <div>
+          <div className="text-sm font-semibold text-slate-900">15-second SSB WAT drill</div>
+          <div className="text-xs text-slate-500">Try one word now, no login needed</div>
         </div>
         <Badge
-          className={`text-xs font-mono font-bold px-2.5 py-0.5 ${
+          className={`text-xs font-mono font-medium px-2.5 py-1 border ${
             secondsLeft <= 5 && isRunning
-              ? 'bg-red-100 text-red-700'
-              : 'bg-slate-100 text-slate-800'
+              ? 'bg-red-50 text-red-700 border-red-200'
+              : 'bg-slate-50 text-slate-700 border-slate-200'
           }`}
         >
-          <Timer className="h-3 w-3 mr-1 inline" />
+          <Timer className="h-3.5 w-3.5 mr-1 inline" />
           {secondsLeft}s
         </Badge>
       </div>
 
-      <div className="rounded-xl bg-slate-900 text-white py-5 px-4 text-center space-y-1">
-        <div className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
+      <div className="rounded-xl bg-slate-900 text-white py-6 px-4 text-center space-y-1">
+        <div className="text-xs text-slate-400 font-medium">
           Word {index + 1} of {SAMPLE_WAT_WORDS.length}
         </div>
-        <div className="text-2xl font-black tracking-wider">{current.word}</div>
+        <div className="text-2xl font-semibold tracking-wide">{current.word}</div>
       </div>
 
       {!submitted ? (
