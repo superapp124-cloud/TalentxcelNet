@@ -253,6 +253,7 @@ export function applyPublicEdgeCachePolicy(
     isSeoRoute &&
     (!rawCacheControl ||
       isDeterministicQuestionRoute ||
+      rawCacheControl.toLowerCase().includes("31536000") ||
       rawCacheControl.toLowerCase().includes("private") ||
       rawCacheControl.toLowerCase().includes("no-store") ||
       rawCacheControl.toLowerCase().includes("no-cache"));
