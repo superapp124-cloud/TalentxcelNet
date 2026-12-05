@@ -685,13 +685,13 @@ export function UnifiedLearnerDashboard({
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={localStorage.getItem('tx_custom_avatar') || ''}
-                  alt={user.name || 'Student'}
+                  alt={user.displayName || 'Student'}
                   className="w-full h-full object-cover object-top"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-center p-4">
                   <span className="text-3xl font-bold text-slate-700 dark:text-neutral-200">
-                    {(user.name || 'S').charAt(0).toUpperCase()}
+                    {(user.displayName || 'S').charAt(0).toUpperCase()}
                   </span>
                   <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 mt-1">
                     Upload Your Photo
