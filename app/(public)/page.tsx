@@ -111,38 +111,6 @@ export default function HomePage() {
             {/* 1A. MOBILE APP-NATIVE VIEW (ACTIVATED ON MOBILE SCREENS < 1024px) */}
             {/* ========================================================================= */}
             <div className="lg:hidden space-y-3.5">
-              {/* App Status Bar: Cognitive Gym, Streak & Points */}
-              <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-2xl p-2.5 shadow-2xs">
-                <div className="flex items-center gap-2">
-                  <img
-                    src="/brand/talentxcel-icon.png"
-                    alt="talentXcel logo icon"
-                    width={28}
-                    height={28}
-                    className="w-7 h-7 rounded-full object-contain bg-white border border-slate-200 shadow-2xs"
-                  />
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-slate-900 text-xs">Cognitive Gym</span>
-                      <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-1.5 py-0.2 rounded-md">
-                        {selectedClassGrade}
-                      </span>
-                    </div>
-                    <p className="text-[9.5px] text-slate-600 font-semibold">CBSE • ICSE • IB Standards</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <div className="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg text-amber-800 font-extrabold text-[10px] shadow-2xs">
-                    <Flame className="w-3 h-3 text-amber-500 fill-amber-500 animate-bounce" />
-                    <span>3-Day Streak</span>
-                  </div>
-                  <div className="flex items-center gap-0.5 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg text-emerald-800 font-bold text-[10px]">
-                    <span>★ 40 Pts</span>
-                  </div>
-                </div>
-              </div>
-
               {/* Horizontal Grade Switcher (Snap-Scroll Pills) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] px-1 font-bold text-slate-700">
