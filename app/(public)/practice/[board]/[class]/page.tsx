@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { QuickMockTrigger } from '@/components/assessment/quick-mock-trigger'
 import {
   ACADEMIC_CLASSES,
   getCurriculumChapters,
@@ -172,12 +173,11 @@ export default async function ClassPracticeHubPage({ params }: PageProps) {
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link href="/auth/register?referral=class_hub">
-              <Button size="lg" className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 text-xs sm:text-sm">
-                <Zap className="h-4 w-4 mr-1.5" />
-                Start Diagnostic Test (Claim ₹20 Pass Credit)
-              </Button>
-            </Link>
+            <QuickMockTrigger
+              classNum={classNum}
+              boardCode={boardCode}
+              label="Start 5-Question Timed Mock"
+            />
 
             <Link href={`/formulas/class-${classNum}/math`}>
               <Button size="lg" variant="outline" className="text-xs sm:text-sm font-semibold">

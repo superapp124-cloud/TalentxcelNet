@@ -17,6 +17,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { FormulaActionButtons } from '@/components/academic/formula-actions'
+import { QuickMockTrigger } from '@/components/assessment/quick-mock-trigger'
 import {
   ACADEMIC_CLASSES,
   getCurriculumChapters,
@@ -169,7 +170,12 @@ export default async function FormulaSheetPage({ params }: PageProps) {
             The definitive chapter-by-chapter formula sheet, core definitions, and quick revision notes. Use this cheat-sheet for rapid board exam revision, numerical problem-solving, and diagnostic test preparation.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <QuickMockTrigger
+              classNum={classNum}
+              subjectCode={subject}
+              label="Start 5-Question Timed Mock"
+            />
             <FormulaActionButtons
               classNum={classNum}
               subjectName={subjectName}
