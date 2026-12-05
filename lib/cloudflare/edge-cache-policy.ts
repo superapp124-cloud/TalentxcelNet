@@ -53,7 +53,7 @@ const PUBLIC_SEO_EXACT_OR_PREFIXES = [
 ] as const;
 
 const HTML_PUBLIC_CACHE_CONTROL =
-  "public, max-age=300, s-maxage=86400, stale-while-revalidate=43200";
+  "public, max-age=60, s-maxage=300, stale-while-revalidate=60";
 const DETERMINISTIC_QUESTION_CACHE_CONTROL =
   "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
 const SITEMAP_PUBLIC_CACHE_CONTROL =
