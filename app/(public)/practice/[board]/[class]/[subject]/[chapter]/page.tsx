@@ -22,6 +22,7 @@ import {
 } from '@/packages/core/src'
 import type { BoardCode, SubjectCode } from '@/packages/core/src'
 import { InteractiveChapterPractice } from '@/components/practice/interactive-chapter-practice'
+import { QuickMockTrigger } from '@/components/assessment/quick-mock-trigger'
 
 export const revalidate = 86400
 
@@ -276,6 +277,14 @@ export default async function ChapterPracticePage({ params }: PageProps) {
               </div>
             </div>
           )}
+          <div className="pt-2">
+            <QuickMockTrigger
+              classNum={classNum}
+              subjectCode={subject}
+              boardCode={boardCode}
+              label={`Start Timed ${subjectName} Mock (5 Qs)`}
+            />
+          </div>
         </header>
 
         {/* Interactive MCQ Practice Card for Learners */}
