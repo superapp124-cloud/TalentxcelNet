@@ -675,15 +675,51 @@ export function UnifiedLearnerDashboard({
 
           {/* Right Column: Clean Student Graphic & Floating Badges */}
           <div className="relative shrink-0 flex items-center justify-center w-60 sm:w-72 h-48 sm:h-56">
-            {/* Soft Radial Glow */}
-            <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-tr from-blue-100 via-sky-200 to-indigo-100 dark:from-blue-950/50 dark:via-sky-950/40 dark:to-indigo-950/50 shadow-inner ring-4 ring-white/90 dark:ring-neutral-900 overflow-hidden flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/dashboard-hero-student-v2.png"
-                alt="TalentXcel Student"
-                className="w-full h-full object-cover object-top"
+            {/* User Photo Upload (No Default Stock Photo) */}
+            <label
+              htmlFor="dashboard-avatar-upload"
+              title="Click to upload your photo"
+              className="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-slate-100 dark:bg-neutral-800 shadow-inner ring-4 ring-white/90 dark:ring-neutral-900 overflow-hidden flex flex-col items-center justify-center cursor-pointer group relative"
+            >
+              {typeof window !== 'undefined' && localStorage.getItem('tx_custom_avatar') ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={localStorage.getItem('tx_custom_avatar') || ''}
+                  alt={user.name || 'Student'}
+                  className="w-full h-full object-cover object-top"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center text-center p-4">
+                  <span className="text-3xl font-bold text-slate-700 dark:text-neutral-200">
+                    {(user.name || 'S').charAt(0).toUpperCase()}
+                  </span>
+                  <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 mt-1">
+                    Upload Your Photo
+                  </span>
+                </div>
+              )}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">
+                Change Photo
+              </div>
+              <input
+                id="dashboard-avatar-upload"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0]
+                  if (!file) return
+                  const reader = new FileReader()
+                  reader.onload = () => {
+                    if (typeof reader.result === 'string') {
+                      localStorage.setItem('tx_custom_avatar', reader.result)
+                      window.location.reload()
+                    }
+                  }
+                  reader.readAsDataURL(file)
+                }}
               />
-            </div>
+            </label>
 
             {/* Floating A+ Badge */}
             <div className="absolute top-2 left-3 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#10B981] text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-lg ring-4 ring-white dark:ring-neutral-900">
