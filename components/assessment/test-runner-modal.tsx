@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import { RazorpayCheckoutModal } from '@/components/commerce/razorpay-checkout-modal'
 import {
   Clock,
   CheckCircle2,
@@ -171,6 +172,8 @@ export function TestRunnerModal({
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(600)
   const [activeTab, setActiveTab] = useState<'explanation' | 'hint' | 'related'>('explanation')
   const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | null>(null)
+  const [isResultsUnlocked, setIsResultsUnlocked] = useState(false)
+  const [inlineCheckoutProductId, setInlineCheckoutProductId] = useState<string | null>(null)
 
   // Mobile drawer toggle for step-by-step guidance
   const [isMobileGuidanceOpen, setIsMobileGuidanceOpen] = useState(false)
@@ -347,6 +350,9 @@ export function TestRunnerModal({
     })
 
     setAssessmentResult(result)
+    if (!isResultsUnlocked) {
+      setInlineCheckoutProductId('prod_assess_preboard_49')
+    }
 
     if (!isMuted) {
       audioFX.playFanfare()
@@ -595,8 +601,39 @@ export function TestRunnerModal({
                 </div>
               </div>
 
+              {/* Payment Gate for Full Results & Next Test Activation */}
+              {!isResultsUnlocked && (
+                <div className="rounded-2xl border-2 border-blue-600/30 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 text-center space-y-4 shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Test Graded · Ready to Unlock</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Unlock Your Full Score, Percentile &amp; Step-by-Step Solutions
+                  </h3>
+                  <p className="text-xs text-slate-600 max-w-md mx-auto">
+                    Complete a quick UPI payment to reveal your detailed scorecard and activate your next practice tests.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <Button
+                      onClick={() => setInlineCheckoutProductId('prod_assess_preboard_49')}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-md"
+                    >
+                      Unlock Results &amp; 30-Day Pack (₹49)
+                    </Button>
+                    <Button
+                      onClick={() => setInlineCheckoutProductId('prod_assess_plus')}
+                      variant="outline"
+                      className="border-blue-300 text-blue-700 hover:bg-blue-50 font-bold text-xs h-10 px-5 rounded-xl"
+                    >
+                      Plus Pack · 12 Tests (₹499)
+                    </Button>
+                  </div>
+                </div>
+              )}
+
               {/* Cognitive Pillars & Skill Radar Gauges */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 ${!isResultsUnlocked ? 'blur-sm pointer-events-none select-none opacity-60' : ''}`}>
                 <div className="bg-white p-3 rounded-xl border border-slate-200/80 text-center space-y-1">
                   <span className="text-[10px] uppercase font-bold text-slate-400">Accuracy</span>
                   <p className="text-lg font-black text-slate-900">{assessmentResult.percentage}%</p>
@@ -1155,6 +1192,16 @@ export function TestRunnerModal({
           )}
         </div>
       </div>
+
+      <RazorpayCheckoutModal
+        isOpen={Boolean(inlineCheckoutProductId)}
+        onClose={() => setInlineCheckoutProductId(null)}
+        productId={inlineCheckoutProductId}
+        onSuccess={() => {
+          setIsResultsUnlocked(true)
+          setInlineCheckoutProductId(null)
+        }}
+      />
     </div>
   )
 }

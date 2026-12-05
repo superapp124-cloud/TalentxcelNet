@@ -9,6 +9,16 @@ export async function updateSession(request: NextRequest) {
   const isAiSubdomain = host.startsWith('ai.')
   const pathname = request.nextUrl.pathname
 
+  // If Supabase OAuth falls back to Site URL (`/?code=...`), forward to `/auth/callback` -> `/dashboard`
+  if (pathname === '/' && request.nextUrl.searchParams.has('code')) {
+    const callbackUrl = request.nextUrl.clone()
+    callbackUrl.pathname = '/auth/callback'
+    if (!callbackUrl.searchParams.has('next')) {
+      callbackUrl.searchParams.set('next', '/dashboard')
+    }
+    return NextResponse.redirect(callbackUrl)
+  }
+
   const isAcademyRoute =
     pathname.startsWith('/academy') ||
     pathname.startsWith('/dashboard') ||
