@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { RazorpayCheckoutModal } from '@/components/commerce/razorpay-checkout-modal'
 import {
   SSB_WAT_WORDS,
   SSB_SRT_SCENARIOS,
@@ -28,6 +29,8 @@ import {
 
 export function SSBPsychSimulator() {
   const [activeTab, setActiveTab] = useState<'wat' | 'srt' | 'ppdt'>('wat')
+  const [isUnlocked, setIsUnlocked] = useState(false)
+  const [checkoutProductId, setCheckoutProductId] = useState<string | null>(null)
 
   // WAT state
   const [watIndex, setWatIndex] = useState(0)
@@ -187,7 +190,12 @@ export function SSBPsychSimulator() {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setWatIndex((curr) => (curr + 1) % SSB_WAT_WORDS.length)
+                    const nextIdx = (watIndex + 1) % SSB_WAT_WORDS.length
+                    if (nextIdx >= 3 && !isUnlocked) {
+                      setCheckoutProductId('prod_assess_preboard_49')
+                      return
+                    }
+                    setWatIndex(nextIdx)
                     setWatSeconds(15)
                     setShowWatOfficerAns(false)
                   }}
@@ -401,6 +409,16 @@ export function SSBPsychSimulator() {
           </div>
         </div>
       )}
+
+      <RazorpayCheckoutModal
+        isOpen={Boolean(checkoutProductId)}
+        onClose={() => setCheckoutProductId(null)}
+        productId={checkoutProductId}
+        onSuccess={() => {
+          setIsUnlocked(true)
+          setCheckoutProductId(null)
+        }}
+      />
     </div>
   )
 }
