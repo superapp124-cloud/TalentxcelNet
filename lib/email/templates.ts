@@ -12,13 +12,13 @@ function wrapEmailHtml(title: string, bodyHtml: string): string {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
           <tr>
-            <td style="padding:20px 24px;background-color:#0B1E48;border-bottom:3px solid #245BFF;">
+            <td style="padding:20px 24px;background-color:#FFFFFF;border-bottom:3px solid #245BFF;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
                     <img src="https://talentxcel.net/brand/talentxcel-logo.png" alt="TalentXcel" height="28" style="display:block;height:28px;width:auto;" />
                   </td>
-                  <td align="right" style="font-size:11px;font-weight:600;color:#93C5FD;letter-spacing:0.04em;">
+                  <td align="right" style="font-size:11px;font-weight:700;color:#245BFF;letter-spacing:0.04em;">
                     SSB · NDA · BOARDS 2027
                   </td>
                 </tr>
