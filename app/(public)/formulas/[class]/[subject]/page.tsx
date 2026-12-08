@@ -143,7 +143,7 @@ export default async function FormulaSheetPage({ params }: PageProps) {
                 <span className="text-xs text-slate-600 block">Board & Competitive Examination Learning Vault</span>
               </div>
               <div className="text-right text-xs text-slate-500">
-                Official 2026 Revision Sheet • Scan/Visit: https://talentxcel.net
+                Official 2027 Revision Sheet • Scan/Visit: https://talentxcel.net
               </div>
             </div>
           </div>

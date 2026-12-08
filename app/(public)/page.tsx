@@ -605,7 +605,7 @@ export default function HomePage() {
             <div>
               <span className="text-[11px] sm:text-xs font-bold text-[#059669]  flex items-center gap-1.5">
                 
-                2026 Board &amp; Entrance Exam Season
+                2027 Board &amp; Entrance Exam Season
               </span>
               <h2 className="text-base sm:text-xl font-bold text-slate-900">
                 Chapter-Wise Practice Tests &amp; Competitive Entrance Mocks

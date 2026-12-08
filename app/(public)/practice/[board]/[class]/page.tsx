@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? `${boardCode} Class ${classNum} Board Exam & Entrance Foundation (JEE / NEET / CUET)`
     : `${boardCode} Class ${classNum} School Exam Preparation`
 
-  const title = `${boardCode} Class ${classNum} Practice Tests, NCERT Solutions & Formulas (2026) | TalentXcel`
+  const title = `${boardCode} Class ${classNum} Practice Tests, NCERT Solutions & Formulas (2027) [Free Mock] | TalentXcel`
   const description = `Free chapter-wise practice tests, NCERT solutions, MCQs and formula sheets for ${boardCode} Class ${classNum}. ${examFocus} with verified answer keys & instant scoring.`
   const canonicalUrl = `https://talentxcel.net/practice/${board.toLowerCase()}/${classParam.toLowerCase()}`
 
