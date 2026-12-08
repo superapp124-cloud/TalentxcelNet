@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import { CbseBestOfFiveCalculator } from '@/components/tools/academic-calculators'
 
 export const metadata: Metadata = {
-  title: 'CBSE Best of Five Calculator 2026 (Official Rules Explained) | TalentXcel',
+  title: 'CBSE Best of Five Calculator 2027 (Official Rules Explained) | TalentXcel',
   description:
     'Calculate your CBSE Class 10 Best of 5 aggregate percentage according to official board examination rules. Automatic 6th additional subject elimination to maximize percentage.',
   keywords: [

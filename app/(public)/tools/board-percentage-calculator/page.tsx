@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import { BoardPercentageCalculator } from '@/components/tools/academic-calculators'
 
 export const metadata: Metadata = {
-  title: 'Class 10 & 12 Board Percentage Calculator 2026 (CBSE, ICSE & State Boards) | TalentXcel',
+  title: 'Class 10 & 12 Board Percentage Calculator 2027 (CBSE, ICSE & State Boards) | TalentXcel',
   description:
     'Free online Class 10 and Class 12 board percentage calculator for CBSE, ICSE, and State Boards. Calculate aggregate marks, percentage, division, and grade classification with flexible subjects.',
   keywords: [

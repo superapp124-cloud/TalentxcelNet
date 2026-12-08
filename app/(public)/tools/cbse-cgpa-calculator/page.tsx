@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import { CbseCgpaCalculator } from '@/components/tools/academic-calculators'
 
 export const metadata: Metadata = {
-  title: 'CBSE CGPA to Percentage Calculator 2026 (Official 9.5 Formula) | TalentXcel',
+  title: 'CBSE CGPA to Percentage Calculator 2027 (Official 9.5 Formula) | TalentXcel',
   description:
     'Free online CBSE Class 10 CGPA to Percentage Calculator. Convert CGPA to equivalent percentage using the official CBSE 9.5 multiplier with subject-wise breakdown.',
   keywords: [

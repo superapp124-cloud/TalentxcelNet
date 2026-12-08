@@ -5,12 +5,12 @@ import { ChevronRight } from 'lucide-react'
 import { SsbAgeEligibilityCalculator } from '@/components/tools/academic-calculators'
 
 export const metadata: Metadata = {
-  title: 'SSB Age Eligibility Calculator 2026 (NDA, CDS, AFCAT) | TalentXcel',
+  title: 'SSB Age Eligibility Calculator 2027 (NDA, CDS, AFCAT) | TalentXcel',
   description:
     'Free SSB Armed Forces Age Eligibility Calculator for NDA, CDS, and AFCAT. Enter your Date of Birth (DOB) to verify exact statutory eligibility against official UPSC cutoff dates.',
   keywords: [
     'SSB age calculator',
-    'NDA age limit 2026 calculator',
+    'NDA age limit 2027 calculator',
     'CDS eligibility calculator',
     'AFCAT age limit calculator',
     'defence forces age cut off checker',

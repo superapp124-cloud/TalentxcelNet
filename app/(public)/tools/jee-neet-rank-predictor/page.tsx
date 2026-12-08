@@ -5,11 +5,11 @@ import { ChevronRight } from 'lucide-react'
 import { JeeNeetRankPredictor } from '@/components/tools/academic-calculators'
 
 export const metadata: Metadata = {
-  title: 'JEE Main & NEET Rank vs Percentile Predictor 2026 (Live Cutoffs) | TalentXcel',
+  title: 'JEE Main & NEET Rank vs Percentile Predictor 2027 (Live Cutoffs) | TalentXcel',
   description:
     'Free online JEE Main and NEET UG Rank vs Percentile Predictor. Estimate your All India Rank (AIR), NIT/AIIMS cutoff tiers, and admission eligibility based on NTA percentile or NEET marks.',
   keywords: [
-    'JEE main rank predictor 2026',
+    'JEE main rank predictor 2027',
     'NEET rank predictor marks vs rank',
     'JEE percentile to rank formula',
     'NEET marks to percentile calculator',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: 'https://talentxcel.net/tools/jee-neet-rank-predictor',
   },
   openGraph: {
-    title: 'JEE Main & NEET Rank vs Percentile Predictor 2026',
+    title: 'JEE Main & NEET Rank vs Percentile Predictor 2027',
     description:
       'Predict your JEE Main and NEET All India Rank (AIR) and expected college tier based on official NTA statistical distributions.',
     url: 'https://talentxcel.net/tools/jee-neet-rank-predictor',
