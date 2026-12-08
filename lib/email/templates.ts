@@ -12,8 +12,17 @@ function wrapEmailHtml(title: string, bodyHtml: string): string {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
           <tr>
-            <td style="padding:20px 24px;border-bottom:1px solid #E2E8F0;background-color:#FFFFFF;">
-              <span style="font-size:18px;font-weight:700;color:#0F172A;letter-spacing:-0.02em;">talent<span style="color:#245BFF;">Xcel</span></span>
+            <td style="padding:20px 24px;background-color:#0B1E48;border-bottom:3px solid #245BFF;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td>
+                    <img src="https://talentxcel.net/brand/talentxcel-logo.png" alt="TalentXcel" height="28" style="display:block;height:28px;width:auto;" />
+                  </td>
+                  <td align="right" style="font-size:11px;font-weight:600;color:#93C5FD;letter-spacing:0.04em;">
+                    SSB · NDA · BOARDS 2027
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
@@ -79,16 +88,17 @@ export function buildPaymentSuccessEmail(params: {
 }
 
 export function buildPaymentFailedEmail(params: { orderNumber?: string; reason?: string }) {
-  const subject = `Payment Not Completed${params.orderNumber ? ` (${params.orderNumber})` : ''}`
+  const subject = `Your TalentXcel Scorecard is Waiting — Complete Your Unlock`
   const html = wrapEmailHtml(
     subject,
-    `<h1 style="margin:0 0 12px;font-size:20px;color:#0F172A;">Payment Failed</h1>
-     <p style="margin:0 0 16px;">Your recent payment attempt${params.orderNumber ? ` for order <strong>${params.orderNumber}</strong>` : ''} did not complete. No amount was charged to your account.</p>
+    `<h1 style="margin:0 0 12px;font-size:20px;color:#0F172A;">Your Test Results Are Saved &amp; Waiting</h1>
+     <p style="margin:0 0 12px;">Your recent payment attempt${params.orderNumber ? ` for order <strong>${params.orderNumber}</strong>` : ''} did not complete, and <strong>no amount was charged</strong>.</p>
+     <p style="margin:0 0 20px;color:#475569;">Complete your quick UPI unlock in 10 seconds to reveal your full percentile, step-by-step solutions, and 60+ timed drills.</p>
      <p style="margin:0;">
-       <a href="https://talentxcel.net/plans" style="display:inline-block;background-color:#245BFF;color:#FFFFFF;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px;font-size:14px;">Retry Payment</a>
+       <a href="https://talentxcel.net/plans" style="display:inline-block;background-color:#245BFF;color:#FFFFFF;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:14px;">Complete Unlock &amp; View Results</a>
      </p>`
   )
-  const text = `Payment Failed\nYour recent payment attempt${params.orderNumber ? ` for order ${params.orderNumber}` : ''} did not complete. Retry at https://talentxcel.net/plans`
+  const text = `Your Test Results Are Saved & Waiting\nYour recent payment attempt${params.orderNumber ? ` for order ${params.orderNumber}` : ''} did not complete (no amount charged). Complete your unlock at https://talentxcel.net/plans`
   return { subject, html, text }
 }
 
