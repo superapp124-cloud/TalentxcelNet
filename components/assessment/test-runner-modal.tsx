@@ -172,7 +172,12 @@ export function TestRunnerModal({
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(600)
   const [activeTab, setActiveTab] = useState<'explanation' | 'hint' | 'related'>('explanation')
   const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | null>(null)
-  const [isResultsUnlocked, setIsResultsUnlocked] = useState(false)
+  const [isResultsUnlocked, setIsResultsUnlocked] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('tx_unlocked_pack') === 'true'
+    }
+    return false
+  })
   const [inlineCheckoutProductId, setInlineCheckoutProductId] = useState<string | null>(null)
 
   // Mobile drawer toggle for step-by-step guidance
@@ -1198,6 +1203,9 @@ export function TestRunnerModal({
         onClose={() => setInlineCheckoutProductId(null)}
         productId={inlineCheckoutProductId}
         onSuccess={() => {
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('tx_unlocked_pack', 'true')
+          }
           setIsResultsUnlocked(true)
           setInlineCheckoutProductId(null)
         }}

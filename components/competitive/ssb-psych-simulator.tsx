@@ -29,7 +29,12 @@ import {
 
 export function SSBPsychSimulator() {
   const [activeTab, setActiveTab] = useState<'wat' | 'srt' | 'ppdt'>('wat')
-  const [isUnlocked, setIsUnlocked] = useState(false)
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('tx_unlocked_pack') === 'true'
+    }
+    return false
+  })
   const [checkoutProductId, setCheckoutProductId] = useState<string | null>(null)
 
   // WAT state
@@ -415,6 +420,9 @@ export function SSBPsychSimulator() {
         onClose={() => setCheckoutProductId(null)}
         productId={checkoutProductId}
         onSuccess={() => {
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('tx_unlocked_pack', 'true')
+          }
           setIsUnlocked(true)
           setCheckoutProductId(null)
         }}
