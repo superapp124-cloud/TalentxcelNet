@@ -61,7 +61,7 @@ export default defineConfig({
         id: "ab9bcb69fcab448ab780b68365394939",
       }),
       EMAIL: {
-        type: "send_email",
+        type: "send-email",
       } as unknown as ReturnType<typeof bindings.kv>,
     },
   }),
