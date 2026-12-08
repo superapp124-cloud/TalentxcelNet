@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { verifyPaymentSignature } from '@/lib/commerce/razorpay'
 import { grantEntitlement, recordFunnelEvent } from '@/lib/commerce/entitlements'
+import { sendPaymentSuccessEmail } from '@/lib/email/service'
 import { ALL_COMMERCIAL_PRODUCTS } from '@/packages/core/src/data/product-catalog'
 import { parseJsonWithLimit, DEFAULT_MAX_PAYLOAD_BYTES } from '@/lib/security/request-validator'
 
@@ -95,6 +96,16 @@ export async function POST(req: NextRequest) {
         paymentId: razorpayPaymentId,
       },
     })
+
+    if (customerEmail) {
+      await sendPaymentSuccessEmail({
+        to: customerEmail,
+        orderNumber,
+        paymentId: razorpayPaymentId,
+        productName: product.title,
+        amountRupees: product.basePriceRupees,
+      }).catch(() => {})
+    }
 
     return NextResponse.json({
       success: true,

@@ -95,6 +95,9 @@ const worker = {
         }
       }
     }
+    if (env && (env as Record<string, unknown>).EMAIL) {
+      (globalThis as Record<string, unknown>).__CF_EMAIL_BINDING__ = (env as Record<string, unknown>).EMAIL;
+    }
 
     const url = new URL(request.url);
     const isHtmlEligible = canUseEdgeCacheForRequest(request, url);

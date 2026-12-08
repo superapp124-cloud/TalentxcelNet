@@ -13,6 +13,11 @@ import {
   generateWorkerId,
   executeAtomicPaymentCaptured,
 } from '@/lib/commerce/webhook-idempotency'
+import {
+  sendPaymentFailedEmail,
+  sendPaymentSuccessEmail,
+  sendRefundCompletedEmail,
+} from '@/lib/email/service'
 
 const MAX_WEBHOOK_PAYLOAD_BYTES = 128 * 1024 // 128 KB
 
@@ -246,6 +251,29 @@ export async function POST(req: NextRequest) {
         eventId,
         workerId,
       })
+
+      if (email) {
+        if (event.event === 'payment.captured' || event.event === 'order.paid') {
+          await sendPaymentSuccessEmail({
+            to: email,
+            orderNumber: orderNumber || razorpayOrderId || eventId,
+            paymentId,
+            productName: productId || programmeSlug || 'TalentXcel Pack',
+            amountRupees: Math.round(amountPaise / 100),
+          }).catch(() => {})
+        } else if (event.event === 'payment.failed') {
+          await sendPaymentFailedEmail({
+            to: email,
+            orderNumber: orderNumber || razorpayOrderId,
+          }).catch(() => {})
+        } else if (event.event === 'refund.processed' || event.event === 'payment.refunded') {
+          await sendRefundCompletedEmail({
+            to: email,
+            orderNumber: orderNumber || razorpayOrderId,
+            paymentId,
+          }).catch(() => {})
+        }
+      }
 
       return NextResponse.json({ status: 'ok', received: true })
     } catch (opErr: unknown) {

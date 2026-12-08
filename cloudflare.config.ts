@@ -60,6 +60,9 @@ export default defineConfig({
       VINEXT_KV_CACHE: bindings.kv({
         id: "ab9bcb69fcab448ab780b68365394939",
       }),
+      EMAIL: {
+        type: "send_email",
+      } as unknown as ReturnType<typeof bindings.kv>,
     },
   }),
 });
