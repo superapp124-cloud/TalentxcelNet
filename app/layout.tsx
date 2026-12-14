@@ -189,6 +189,14 @@ export default function RootLayout({
             <Toaster richColors position="top-right" />
           </QueryProvider>
         </ThemeProvider>
+        {/* Google Tag Manager / Google Ads */}
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N7FZ24V3"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+        </Script>
         {/* Preload Razorpay Checkout Library */}
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
