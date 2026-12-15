@@ -155,22 +155,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icon.svg" />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/landing-hero-students-mobile.webp"
-          type="image/webp"
-          media="(max-width: 1023px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/landing-hero-students.webp"
-          type="image/webp"
-          media="(min-width: 1024px)"
-          fetchPriority="high"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
