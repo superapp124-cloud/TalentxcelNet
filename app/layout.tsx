@@ -183,7 +183,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         <Script id="gtm-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-18634003519');`}
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-18634003519'); gtag('config', 'AW-18634077426');`}
         </Script>
         {/* Preload Razorpay Checkout Library */}
         <Script

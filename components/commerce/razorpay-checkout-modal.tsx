@@ -171,6 +171,14 @@ export function RazorpayCheckoutModal({
 
         setIsSuccess(true)
         setActiveEntitlement(verifyData.entitlement)
+        if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+          ;(window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'conversion', {
+            send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
+            value: product?.basePriceRupees ?? 1.0,
+            currency: 'INR',
+            transaction_id: orderData.orderNumber,
+          })
+        }
         onSuccess?.(verifyData.entitlement)
         setLoading(false)
         return
@@ -225,7 +233,15 @@ export function RazorpayCheckoutModal({
 
             setIsSuccess(true)
             setActiveEntitlement(verifyData.entitlement)
-            onSuccess?.(verifyData.entitlement)
+            if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+          ;(window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'conversion', {
+            send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
+            value: product?.basePriceRupees ?? 1.0,
+            currency: 'INR',
+            transaction_id: orderData.orderNumber,
+          })
+        }
+        onSuccess?.(verifyData.entitlement)
           } catch (vErr: unknown) {
             setError(vErr instanceof Error ? vErr.message : 'Payment verification failed')
           } finally {
