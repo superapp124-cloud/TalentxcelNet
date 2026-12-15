@@ -176,7 +176,7 @@ export function RazorpayCheckoutModal({
             send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
             value: product?.basePriceRupees ?? 1.0,
             currency: 'INR',
-            transaction_id: orderData.orderNumber,
+            transaction_id: verifyData.entitlement?.orderNumber,
           })
         }
         onSuccess?.(verifyData.entitlement)
@@ -238,7 +238,7 @@ export function RazorpayCheckoutModal({
             send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
             value: product?.basePriceRupees ?? 1.0,
             currency: 'INR',
-            transaction_id: orderData.orderNumber,
+            transaction_id: verifyData.entitlement?.orderNumber,
           })
         }
         onSuccess?.(verifyData.entitlement)
