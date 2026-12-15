@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { createClient } from '@/lib/supabase/server'
 import { verifyPaymentSignature } from '@/lib/commerce/razorpay'
 import { grantEntitlement, recordFunnelEvent } from '@/lib/commerce/entitlements'
 import { sendPaymentSuccessEmail } from '@/lib/email/service'
@@ -74,12 +75,27 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // 2. Grant real server-authoritative entitlement
+    // 2. Grant real server-authoritative entitlement (resolve authenticated user if userId omitted)
+    let resolvedUserId = userId
+    if (!resolvedUserId) {
+      try {
+        const supabase = await createClient()
+        const {
+          data: { user },
+        } = await supabase.auth.getUser()
+        if (user) {
+          resolvedUserId = user.id
+        }
+      } catch {
+        // Continue as guest checkout
+      }
+    }
+
     const entitlement = await grantEntitlement({
       orderNumber,
       paymentId: razorpayPaymentId,
       productId,
-      userId,
+      userId: resolvedUserId,
       email: customerEmail,
     })
 

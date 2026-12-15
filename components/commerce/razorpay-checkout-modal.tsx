@@ -171,12 +171,12 @@ export function RazorpayCheckoutModal({
 
         setIsSuccess(true)
         setActiveEntitlement(verifyData.entitlement)
-        if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+        if (summary && verifyData.entitlement?.orderNumber && typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
           ;(window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'conversion', {
             send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
-            value: product?.basePriceRupees ?? 1.0,
+            value: Math.max(0, summary.basePriceRupees - summary.discountRupees),
             currency: 'INR',
-            transaction_id: verifyData.entitlement?.orderNumber,
+            transaction_id: verifyData.entitlement.orderNumber,
           })
         }
         onSuccess?.(verifyData.entitlement)
@@ -233,12 +233,12 @@ export function RazorpayCheckoutModal({
 
             setIsSuccess(true)
             setActiveEntitlement(verifyData.entitlement)
-            if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+            if (summary && verifyData.entitlement?.orderNumber && typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
           ;(window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'conversion', {
             send_to: 'AW-18634077426/eXxWCOrO3MwdEPLptbVF',
-            value: product?.basePriceRupees ?? 1.0,
+            value: Math.max(0, summary.basePriceRupees - summary.discountRupees),
             currency: 'INR',
-            transaction_id: verifyData.entitlement?.orderNumber,
+            transaction_id: verifyData.entitlement.orderNumber,
           })
         }
         onSuccess?.(verifyData.entitlement)
