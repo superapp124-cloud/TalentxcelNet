@@ -868,6 +868,17 @@ export function TestRunnerModal({
                   <span>Play Another Round (Fresh Questions)</span>
                 </Button>
 
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `I just scored ${assessmentResult.percentage}% on TalentXcel! Try this free 5-minute diagnostic test: https://talentxcel.net/assessment`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-9 px-4 rounded-md shadow-xs"
+                >
+                  <span>Challenge Friends on WhatsApp</span>
+                </a>
+
                 <Button onClick={onClose} variant="outline" className="text-slate-700 font-semibold text-xs border-slate-300">
                   Close Scorecard
                 </Button>

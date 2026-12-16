@@ -44,12 +44,39 @@ export default function SSBPsychologicalBatteryPage() {
     },
   }
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How much time is given per word in SSB WAT?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'In the SSB Word Association Test (WAT), candidates get 15 seconds per word to read the word and write a positive, officer-like sentence.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How many situations are in the SSB SRT test?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The SSB Situation Reaction Test (SRT) consists of 60 real-life situations to be answered in 30 minutes.',
+        },
+      },
+    ],
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10 px-4 sm:px-6 lg:px-8">
-      {/* Schema.org LearningResource */}
+      {/* Schema.org LearningResource & FAQPage */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <div className="max-w-5xl mx-auto space-y-8">
