@@ -355,9 +355,6 @@ export function TestRunnerModal({
     })
 
     setAssessmentResult(result)
-    if (!isResultsUnlocked) {
-      setInlineCheckoutProductId('prod_assess_preboard_49')
-    }
 
     if (!isMuted) {
       audioFX.playFanfare()
@@ -620,11 +617,17 @@ export function TestRunnerModal({
                     Complete a quick UPI payment to reveal your detailed scorecard and activate your next practice tests.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <Link
+                      href="/auth/login?next=/assessment"
+                      className="inline-flex items-center justify-center bg-[#245BFF] hover:bg-[#1D4ED8] text-white font-bold text-xs h-10 px-5 rounded-xl shadow-md"
+                    >
+                      Sign In Free to Save Score
+                    </Link>
                     <Button
                       onClick={() => setInlineCheckoutProductId('prod_assess_preboard_49')}
                       className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-md"
                     >
-                      Unlock Results &amp; 30-Day Pack (₹49)
+                      Unlock All Solutions &amp; 30-Day Pack (₹49)
                     </Button>
                     <Button
                       onClick={() => setInlineCheckoutProductId('prod_assess_plus')}
